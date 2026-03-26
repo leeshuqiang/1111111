@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>中国色 | 雄黄</title>
+    <meta
+      name="description"
+      content="高还原静态版中国色页面，支持传统色浏览、检索与哈希直达。"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">中国色</span>
+          <span class="brand-sub">ZHONGGUOSE</span>
+        </div>
+        <nav class="topbar-nav" aria-label="顶部导航">
+          <a href="#xionghuang">当前颜色</a>
+          <button id="randomButton" type="button">随机</button>
+          <button id="copyHexButton" type="button">复制 HEX</button>
+        </nav>
+      </header>
+
+      <main class="hero">
+        <section class="hero-copy">
+          <p class="eyebrow">中国传统色谱</p>
+          <h1 id="colorName">雄黄</h1>
+          <p id="colorPinyin" class="pinyin">xionghuang</p>
+          <p id="colorDescription" class="description"></p>
+          <p id="colorStory" class="story"></p>
+          <div id="tagList" class="tag-list" aria-label="颜色气质标签"></div>
+        </section>
+
+        <aside class="stats-card" aria-label="颜色信息">
+          <div class="stat-group">
+            <span class="stat-label">HEX</span>
+            <span id="hexValue" class="stat-value">#E9BB1D</span>
+          </div>
+          <div class="stat-grid">
+            <div>
+              <span class="stat-label">R</span>
+              <span id="rValue" class="stat-value small">233</span>
+            </div>
+            <div>
+              <span class="stat-label">G</span>
+              <span id="gValue" class="stat-value small">187</span>
+            </div>
+            <div>
+              <span class="stat-label">B</span>
+              <span id="bValue" class="stat-value small">29</span>
+            </div>
+          </div>
+          <div class="stat-grid cmyk-grid">
+            <div>
+              <span class="stat-label">C</span>
+              <span id="cValue" class="stat-value small">0</span>
+            </div>
+            <div>
+              <span class="stat-label">M</span>
+              <span id="mValue" class="stat-value small">20</span>
+            </div>
+            <div>
+              <span class="stat-label">Y</span>
+              <span id="yValue" class="stat-value small">88</span>
+            </div>
+            <div>
+              <span class="stat-label">K</span>
+              <span id="kValue" class="stat-value small">9</span>
+            </div>
+          </div>
+        </aside>
+      </main>
+
+      <section class="controls-panel">
+        <label class="searchbox" for="searchInput">
+          <span>检索颜色</span>
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="输入中文名或拼音，例如 雄黄 / xionghuang"
+            autocomplete="off"
+          />
+        </label>
+
+        <div class="meta-row">
+          <div class="meta-pill">
+            <span>色相</span>
+            <strong id="hueValue">46°</strong>
+          </div>
+          <div class="meta-pill">
+            <span>饱和度</span>
+            <strong id="saturationValue">82%</strong>
+          </div>
+          <div class="meta-pill">
+            <span>明度</span>
+            <strong id="lightnessValue">51%</strong>
+          </div>
+          <div class="meta-pill">
+            <span>组别</span>
+            <strong id="familyValue">黄</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="palette-section" aria-labelledby="paletteTitle">
+        <div class="palette-header">
+          <h2 id="paletteTitle">色卡</h2>
+          <p id="paletteHint">点击任意色块切换页面主题，向下铺开一张更丰富的中国色谱</p>
+        </div>
+        <div id="paletteGrid" class="palette-grid" aria-live="polite"></div>
+      </section>
+
+      <section class="story-section" aria-labelledby="storyGroupsTitle">
+        <div class="palette-header">
+          <h2 id="storyGroupsTitle">故事分组</h2>
+          <p>按四时与意象浏览，让颜色不只是排列，而是有场景地展开</p>
+        </div>
+        <div class="story-layout">
+          <div>
+            <h3 class="story-heading">四时</h3>
+            <div id="seasonGroups" class="group-grid"></div>
+          </div>
+          <div>
+            <h3 class="story-heading">意象</h3>
+            <div id="moodGroups" class="group-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="inspiration-section" aria-labelledby="inspirationTitle">
+        <div class="palette-header">
+          <h2 id="inspirationTitle">灵感搭配</h2>
+          <p>为当前颜色提供相邻推荐色与可直接使用的配色方案</p>
+        </div>
+        <div class="inspiration-layout">
+          <article class="inspiration-card">
+            <div class="section-kicker">相邻推荐色</div>
+            <div id="neighborGrid" class="neighbor-grid"></div>
+          </article>
+          <article class="inspiration-card">
+            <div class="section-kicker">配色方案</div>
+            <div id="schemeGrid" class="scheme-grid"></div>
+          </article>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <p>Copyright © 2013-2026 中国色高还原练习页</p>
+        <p>本页为本地静态复刻，不依赖远程资源。</p>
+      </footer>
+    </div>
+
+    <script src="./data.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
